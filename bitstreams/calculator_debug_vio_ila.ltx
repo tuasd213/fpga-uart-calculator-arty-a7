@@ -1,0 +1,1319 @@
+{
+    "ltx_root": {
+        "version": 4,
+        "minor": 0,
+        "ltx_data": [
+            {
+                "name": "EDA_PROBESET",
+                "active": true,
+                "debug_cores": [
+                    {
+                        "type": "XSDB_V3",
+                        "name": "dbg_hub",
+                        "spec": "labtools_xsdbm_v3",
+                        "clk_input_freq_hz": "100000000"
+                    },
+                    {
+                        "type": "ILA_V3",
+                        "name": "calc_system_i/ila_0",
+                        "spec": "labtools_ila_v6",
+                        "ipName": "ila",
+                        "core_location": {
+                            "user_chain": 1,
+                            "slave_index": 0,
+                            "bscan_switch_index": 0
+                        },
+                        "uuid": "44A7930D99A8559A86AE11635546A3A4",
+                        "pins": [
+                            {
+                                "name": "probe0",
+                                "id": 0,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 7,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_rx_byte",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_rx_byte[7]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_rx_byte[6]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_rx_byte[5]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_rx_byte[4]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_rx_byte[3]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_rx_byte[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_rx_byte[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_rx_byte[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe1",
+                                "id": 1,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 1,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_rx_valid",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe2",
+                                "id": 2,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 7,
+                                "portIndex": 2,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/net_tx_fifo_data",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/net_tx_fifo_data[7]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/net_tx_fifo_data[6]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/net_tx_fifo_data[5]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/net_tx_fifo_data[4]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/net_tx_fifo_data[3]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/net_tx_fifo_data[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/net_tx_fifo_data[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/net_tx_fifo_data[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe3",
+                                "id": 3,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 3,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/net_tx_fifo_wr",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe4",
+                                "id": 4,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 2,
+                                "portIndex": 4,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_ctrl_st_1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_ctrl_st_1[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_ctrl_st_1[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_ctrl_st_1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe5",
+                                "id": 5,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 2,
+                                "portIndex": 5,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_parser_st",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_parser_st[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_parser_st[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_parser_st[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe6",
+                                "id": 6,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 2,
+                                "portIndex": 6,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_alu_st",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_alu_st[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_alu_st[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_alu_st[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe7",
+                                "id": 7,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 5,
+                                "portIndex": 7,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_line_len",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_line_len[5]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_line_len[4]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_line_len[3]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_line_len[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_line_len[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_line_len[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe8",
+                                "id": 8,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 2,
+                                "portIndex": 8,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_op_1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_op_1[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_op_1[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_op_1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe9",
+                                "id": 9,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 23,
+                                "portIndex": 9,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_a_mag_1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[23]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[22]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[21]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[20]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[19]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[18]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[17]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[16]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[15]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[14]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[13]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[12]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[11]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[10]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[9]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[8]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[7]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[6]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[5]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[4]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[3]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag_1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe10",
+                                "id": 10,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 23,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_b_mag_1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[23]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[22]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[21]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[20]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[19]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[18]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[17]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[16]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[15]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[14]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[13]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[12]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[11]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[10]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[9]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[8]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[7]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[6]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[5]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[4]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[3]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag_1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe11",
+                                "id": 11,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 11,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_res_neg_1",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe12",
+                                "id": 12,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 39,
+                                "portIndex": 12,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_res_mag_1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[39]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[38]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[37]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[36]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[35]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[34]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[33]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[32]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[31]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[30]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[29]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[28]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[27]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[26]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[25]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[24]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[23]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[22]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[21]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[20]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[19]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[18]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[17]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[16]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[15]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[14]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[13]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[12]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[11]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[10]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[9]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[8]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[7]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[6]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[5]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[4]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[3]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag_1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe13",
+                                "id": 13,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 1,
+                                "portIndex": 13,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_err_code_1",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_err_code_1[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_err_code_1[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe14",
+                                "id": 14,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 14,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_p_done",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe15",
+                                "id": 15,
+                                "type": "DATA_TRIGGER",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 15,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_a_done",
+                                        "isBus": false
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "VIO_V2",
+                        "name": "calc_system_i/vio_0",
+                        "spec": "labtools_vio_v3",
+                        "ipName": "vio",
+                        "core_location": {
+                            "user_chain": 1,
+                            "slave_index": 1,
+                            "bscan_switch_index": 0
+                        },
+                        "uuid": "948D61100A065E58A28E10E2FD2F050C",
+                        "pins": [
+                            {
+                                "name": "probe_in0",
+                                "id": 16,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 1,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_active_baud_sel",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_active_baud_sel[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_active_baud_sel[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in1",
+                                "id": 17,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 2,
+                                "portIndex": 1,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_ctrl_st",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_ctrl_st[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_ctrl_st[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_ctrl_st[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in2",
+                                "id": 18,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 2,
+                                "portIndex": 2,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_op",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_op[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_op[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_op[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in3",
+                                "id": 19,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 3,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_a_neg",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in4",
+                                "id": 20,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 23,
+                                "portIndex": 4,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_a_mag",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[23]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[22]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[21]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[20]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[19]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[18]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[17]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[16]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[15]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[14]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[13]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[12]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[11]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[10]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[9]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[8]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[7]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[6]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[5]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[4]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[3]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_a_mag[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in5",
+                                "id": 21,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 5,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_b_neg",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in6",
+                                "id": 22,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 23,
+                                "portIndex": 6,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_b_mag",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[23]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[22]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[21]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[20]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[19]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[18]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[17]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[16]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[15]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[14]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[13]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[12]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[11]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[10]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[9]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[8]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[7]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[6]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[5]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[4]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[3]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_b_mag[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in7",
+                                "id": 23,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 7,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_res_neg",
+                                        "isBus": false
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in8",
+                                "id": 24,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 39,
+                                "portIndex": 8,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_res_mag",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[39]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[38]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[37]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[36]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[35]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[34]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[33]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[32]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[31]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[30]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[29]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[28]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[27]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[26]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[25]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[24]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[23]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[22]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[21]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[20]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[19]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[18]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[17]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[16]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[15]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[14]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[13]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[12]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[11]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[10]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[9]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[8]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[7]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[6]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[5]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[4]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[3]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_res_mag[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in9",
+                                "id": 25,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 1,
+                                "portIndex": 9,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_err_code",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_err_code[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_err_code[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_in10",
+                                "id": 26,
+                                "type": "DATA",
+                                "direction": "IN",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 15,
+                                "portIndex": 10,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/dbg_calc_cnt",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[15]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[14]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[13]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[12]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[11]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[10]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[9]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[8]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[7]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[6]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[5]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[4]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[3]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[2]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/dbg_calc_cnt[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_out0",
+                                "id": 27,
+                                "type": "DATA",
+                                "direction": "OUT",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 0,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/net_vio_rst",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/net_vio_rst[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_out1",
+                                "id": 28,
+                                "type": "DATA",
+                                "direction": "OUT",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 1,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/net_vio_baud_ovr",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/net_vio_baud_ovr[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_out2",
+                                "id": 29,
+                                "type": "DATA",
+                                "direction": "OUT",
+                                "isVector": true,
+                                "leftIndex": 0,
+                                "rightIndex": 1,
+                                "portIndex": 2,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/net_vio_baud_sel",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/net_vio_baud_sel[1]"
+                                            },
+                                            {
+                                                "name": "calc_system_i/net_vio_baud_sel[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "probe_out3",
+                                "id": 30,
+                                "type": "DATA",
+                                "direction": "OUT",
+                                "isVector": false,
+                                "leftIndex": 0,
+                                "rightIndex": 0,
+                                "portIndex": 3,
+                                "nets": [
+                                    {
+                                        "name": "calc_system_i/net_vio_dec_comma",
+                                        "isBus": true,
+                                        "subnets": [
+                                            {
+                                                "name": "calc_system_i/net_vio_dec_comma[0]"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}
