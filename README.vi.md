@@ -41,7 +41,7 @@
 
 ### Video Demo & Báo cáo đầy đủ
 
-- **Video Demo thực tế trên kit Arty A7-35T (YouTube):** [Xem Video Demo trên YouTube](https://www.youtube.com/watch?v=9aMEBlzv8FU)
+- **Video Demo thực tế trên kit Arty A7-35T (YouTube):** [Xem Video Demo trên YouTube](https://www.youtube.com/watch?v=hJ2_0rHQJKY)
 - **Tệp báo cáo cuối kỳ (PDF, 63 trang):** [`docs/Bao_cao_TTCS2_UART_Calculator_ArtyA7.pdf`](docs/Bao_cao_TTCS2_UART_Calculator_ArtyA7.pdf)
 
 ---

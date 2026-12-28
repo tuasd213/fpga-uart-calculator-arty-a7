@@ -41,7 +41,7 @@
 
 ### Demo Video & Full Technical Report
 
-- **Live Hardware Demo Video (YouTube):** [Watch on YouTube](https://www.youtube.com/watch?v=9aMEBlzv8FU)
+- **Live Hardware Demo Video (YouTube):** [Watch on YouTube](https://www.youtube.com/watch?v=hJ2_0rHQJKY)
 - **Full Project Report (PDF, 63 pages, Vietnamese):** [`docs/Bao_cao_TTCS2_UART_Calculator_ArtyA7.pdf`](docs/Bao_cao_TTCS2_UART_Calculator_ArtyA7.pdf)
 
 ---
