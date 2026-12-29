@@ -93,6 +93,7 @@ module tb_uart_fifo_ip;
     reg [7:0] exp_buf [0:16];
     integer   idx, ridx, tx_ok;
     reg       ferr_seen;
+    reg       ferr_ok;
     reg       full_seen;
 
     always @(posedge clk) begin
@@ -158,13 +159,10 @@ module tb_uart_fifo_ip;
 
         send_uart_rx(8'h5A, 1085, 1'b0);
         #200;
-        check(ferr_seen === 1'b1 && uart_err_led === 1'b1 && rx_fifo_empty === 1'b1,
-              "TC04 Frame error detected, LED active, byte dropped");
-
+        ferr_ok = (ferr_seen === 1'b1 && uart_err_led === 1'b1 && rx_fifo_empty === 1'b1);
         #15000;
-        while (!rx_fifo_empty) begin
-            @(negedge clk); rx_fifo_rd = 1'b1; @(posedge clk); #1; rx_fifo_rd = 1'b0;
-        end
+        check(ferr_ok && rx_fifo_empty === 1'b1,
+              "TC04 Frame error detected, LED active, no phantom byte");
 
         vio_baud_sel = 2'b10;
         #200;

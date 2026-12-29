@@ -10,8 +10,13 @@ module uart_rx (
     output reg        frame_err
 );
     (* ASYNC_REG = "TRUE" *) reg [1:0] sync = 2'b11;
-    always @(posedge clk) sync <= {sync[0], rxd};
-    wire rx = sync[1];
+    reg rx_prev = 1'b1;
+    always @(posedge clk) begin
+        sync    <= {sync[0], rxd};
+        rx_prev <= sync[1];
+    end
+    wire rx      = sync[1];
+    wire rx_fall = rx_prev & ~rx;
 
     localparam S_IDLE = 2'd0, S_START = 2'd1, S_DATA = 2'd2, S_STOP = 2'd3;
 
@@ -31,7 +36,7 @@ module uart_rx (
             nb <= 3'd0;
             sh <= 8'd0;
         end else case (st)
-            S_IDLE: if (!rx) begin
+            S_IDLE: if (rx_fall) begin
                 st <= S_START;
                 os <= 4'd0;
             end

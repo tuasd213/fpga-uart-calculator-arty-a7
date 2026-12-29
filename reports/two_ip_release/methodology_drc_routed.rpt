@@ -1,14 +1,14 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
-| Date         : Thu Dec 24 06:55:57 2026
+| Date         : Wed Dec 30 01:57:36 2026
 | Host         : Admin-PC running 64-bit major release  (build 9200)
-| Command      : report_methodology -file calculator_top_methodology_drc_routed.rpt -pb calculator_top_methodology_drc_routed.pb -rpx calculator_top_methodology_drc_routed.rpx
+| Command      : report_methodology -file C:/thuctap2vitis/fpga-uart-calculator-arty-a7/reports/two_ip_release/methodology_drc_routed.rpt
 | Design       : calculator_top
 | Device       : xc7a35ticsg324-1L
 | Speed File   : -1L
 | Design State : Fully Routed
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------
 
 Report Methodology
 
@@ -20,7 +20,7 @@ Table of Contents
 1. REPORT SUMMARY
 -----------------
             Netlist: netlist
-          Floorplan: design_1
+          Floorplan: impl_1
       Design limits: <entire design considered>
              Max checks: <unlimited>
              Checks found: 0

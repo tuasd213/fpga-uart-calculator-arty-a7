@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/HDL-Verilog-2ea44f" alt="Verilog">
   <img src="https://img.shields.io/badge/Tool-AMD%20Vivado%202025.2-orange" alt="Vivado">
   <img src="https://img.shields.io/badge/DSP%20%2F%20BRAM-0%20%2F%200-brightgreen" alt="0 DSP 0 BRAM">
-  <img src="https://img.shields.io/badge/Clock-100%20MHz%20(WNS%20%2B2.410ns)-success" alt="Timing">
+  <img src="https://img.shields.io/badge/Clock-100%20MHz%20(WNS%20%2B2.626ns)-success" alt="Timing">
   <img src="https://img.shields.io/badge/Testbench-97%2F97%20PASS-brightgreen" alt="Tests">
   <img src="https://img.shields.io/badge/License-MIT-lightgrey" alt="MIT License">
 </p>
@@ -53,11 +53,11 @@
   - Không phát sinh sai số biểu diễn nhị phân như số dấu phẩy động IEEE-754 (ví dụ `0.1+0.2=` ra đúng `0.30`).
   - Hỗ trợ đủ 5 phép toán (`+`, `-`, `*`, `/`, `%`), chấp nhận cả dấu chấm `.` lẫn dấu phẩy `,`, làm tròn 2 chữ số thập phân theo quy tắc **nửa ra xa 0** và triệt tiêu hoàn toàn `-0.00`.
 - **Tự thiết kế và đóng gói hai khối Custom IP độc lập chuẩn IP-XACT:**
-  - `uart_fifo_ip`: Bộ thu phát UART 8N1 lấy mẫu quá tần số **16×**, tạo baud bằng **bộ cộng pha 16 bit (NCO)** phát xung *clock-enable* (4 mức `115200`, `921600`, `9600`, `57600` bps, sai số `< 0,34%`), đồng bộ 2-FF `ASYNC_REG` và hai hàng đợi **FIFO 16×8 FWFT dùng Distributed LUTRAM**.
+  - `uart_fifo_ip`: Bộ thu phát UART 8N1 lấy mẫu quá tần số **16×** kèm bắt sườn xuống `rx_fall` (chống Start bit giả sau lỗi khung/Break), tạo baud bằng **bộ cộng pha 16 bit (NCO)** phát xung *clock-enable* (4 mức `115200`, `921600`, `9600`, `57600` bps, sai số `< 0,34%`), đồng bộ 2-FF `ASYNC_REG` và hai hàng đợi **FIFO 16×8 FWFT dùng Distributed LUTRAM**.
   - `decimal_calc_core_ip`: Lõi tính toán tách biệt hoàn toàn khỏi tầng vật lý UART qua giao diện FIFO thuần; gồm bộ điều khiển dòng lệnh (`32×8` LUTRAM), bộ phân tích cú pháp tái sử dụng 1 FSM (nhân 10/100 bằng dịch bit + cộng), **ALU tuần tự dùng chung thanh ghi** (nhân dịch–cộng + chia Restoring), bộ đổi nhị phân sang BCD **Double-Dabble 40 chu kỳ** và bộ định dạng kết quả.
 - **Tối ưu phần cứng và định thời 100 MHz:**
   - **0 khối DSP48E1**, **0 khối BRAM**, **0 Latch** và **0 vi phạm Methodology DRC**.
-  - Toàn bộ hệ thống phát hành hai Custom IP chỉ tiêu thụ **969 LUT (4,66%)** và **490 FF (1,18%)**, đạt **WNS = +2,410 ns** ($F_{\max} \approx 131{,}8\text{ MHz}$), chỉ tăng **+3 LUT / +6 FF** so với bản RTL gốc nguyên khối (`+6 FF` do mở rộng 2 bộ giãn xung LED từ 23 bit lên 26 bit).
+  - Toàn bộ hệ thống phát hành hai Custom IP chỉ tiêu thụ **974 LUT (4,68%)** và **491 FF (1,18%)**, đạt **WNS = +2,626 ns** ($F_{\max} \approx 135{,}6\text{ MHz}$), chỉ tăng **+2 LUT / +6 FF** so với bản RTL gốc nguyên khối (`+6 FF` do mở rộng 2 bộ giãn xung LED từ 23 bit lên 26 bit).
 - **Trải nghiệm giao tiếp terminal đầy đủ & kiểm chứng toàn diện:**
   - Tự động in banner `CALC READY` sau reset, echo ký tự, chỉnh sửa bằng `Backspace`, xóa dòng (`c`/`C`), thực thi bằng `=` hoặc `Enter`, xuất mã HEX 40 bit thô (`x`/`X`), phát hiện đủ 3 nhóm lỗi (`ERR: DIV0`, `ERR: OVF`, `ERR: SYNTAX`) kèm 4 đèn LED trạng thái `LD4..LD7`.
   - Vượt qua **97/97 testcase trên Vivado XSim** (4 bộ testbench tự kiểm tra) và **6 kịch bản đo kiểm thời gian thực VIO/ILA** trên kit Arty A7-35T thật.
@@ -114,16 +114,16 @@ Toàn bộ số liệu sau Place & Route được trích xuất từ báo cáo V
 
 | Thông số | Bản RTL gốc (`top`) | Hệ thống 2 Custom IP (`calculator_top`) | Chênh lệch | Cấu hình kiểm thử VIO/ILA |
 |---|---:|---:|---:|---:|
-| **Slice LUTs** (tổng 20.800) | 966 (4,64%) | **969 (4,66%)** | +3 (+0,3%) | 5.897 |
+| **Slice LUTs** (tổng 20.800) | 972 (4,67%) | **974 (4,68%)** | +2 (+0,2%) | 5.903 |
 | **LUTRAM** | 18 | **18** | 0 | — |
-| **Flip-Flop** (tổng 41.600) | 484 (1,16%) | **490 (1,18%)** | +6 (+1,2%) | 8.416 |
+| **Flip-Flop** (tổng 41.600) | 485 (1,17%) | **491 (1,18%)** | +6 (+1,2%) | 8.417 |
 | **BRAM (RAMB36)** | **0** | **0** | 0 | 7,5 |
 | **DSP48E1** | **0** | **0** | 0 | 0 |
 | **Latch / Methodology DRC** | 0 / 0 | **0 / 0** | 0 | — |
-| **WNS (Độ dư Setup)** | +1,805 ns | **+2,410 ns** | +0,605 ns | +1,083 ns |
-| **WHS (Độ dư Hold)** | +0,083 ns | **+0,037 ns** | Đạt | Đạt |
-| **Ước lượng $F_{\max}$** | 122,0 MHz | **131,8 MHz** | +9,8 MHz | 112,1 MHz |
-| **Tổng công suất trên chip** | 0,069 W | **0,070 W** | +1 mW (Low conf.) | 0,115 W |
+| **WNS (Độ dư Setup)** | +2,625 ns | **+2,626 ns** | +0,001 ns | +0,946 ns |
+| **WHS (Độ dư Hold)** | +0,092 ns | **+0,037 ns** | Đạt | Đạt |
+| **Ước lượng $F_{\max}$** | 135,6 MHz | **135,6 MHz** | +0,0 MHz | 110,4 MHz |
+| **Tổng công suất trên chip** | 0,069 W | **0,069 W** | 0 mW (Low conf.) | 0,117 W |
 
 <p align="center">
   <img src="docs/images/util_two_ip.png" width="46%" alt="Báo cáo tài nguyên hệ thống 2 IP">

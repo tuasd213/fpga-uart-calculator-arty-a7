@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/HDL-Verilog-2ea44f" alt="Verilog">
   <img src="https://img.shields.io/badge/Tool-AMD%20Vivado%202025.2-orange" alt="Vivado">
   <img src="https://img.shields.io/badge/DSP%20%2F%20BRAM-0%20%2F%200-brightgreen" alt="0 DSP 0 BRAM">
-  <img src="https://img.shields.io/badge/Clock-100%20MHz%20(WNS%20%2B2.410ns)-success" alt="Timing">
+  <img src="https://img.shields.io/badge/Clock-100%20MHz%20(WNS%20%2B2.626ns)-success" alt="Timing">
   <img src="https://img.shields.io/badge/Tests-97%2F97%20PASS-brightgreen" alt="Tests">
   <img src="https://img.shields.io/badge/License-MIT-lightgrey" alt="MIT License">
 </p>
@@ -53,11 +53,11 @@
   - Eliminates IEEE-754 binary representation artifacts (e.g., `0.1+0.2=` yields exact `0.30`).
   - Supports all 5 arithmetic operations (`+`, `-`, `*`, `/`, `%`), accepts both `.` and `,` as decimal separators, applies **half-away-from-zero** rounding to 2 decimal places, and suppresses `-0.00`.
 - **Two Reusable, Independently Packaged IP-XACT Custom IPs:**
-  - `uart_fifo_ip`: UART 8N1 transceiver with **16x oversampling**, 16-bit **phase-accumulator (NCO)** clock-enable baud generator (`115200`, `921600`, `9600`, `57600` bps — error `< 0.34%`), 2-FF `ASYNC_REG` synchronizers, and dual 16x8 **FWFT Distributed LUTRAM FIFOs**.
+  - `uart_fifo_ip`: UART 8N1 transceiver with **16x oversampling**, falling-edge start detection (`rx_fall`, preventing phantom frames after framing errors/breaks), 16-bit **phase-accumulator (NCO)** clock-enable baud generator (`115200`, `921600`, `9600`, `57600` bps — error `< 0.34%`), 2-FF `ASYNC_REG` synchronizers, and dual 16x8 **FWFT Distributed LUTRAM FIFOs**.
   - `decimal_calc_core_ip`: Decoupled from physical UART via clean FIFO handshakes; integrates line-buffer controller (32x8 LUTRAM), single-FSM shift-and-add parser, **shared-register sequential ALU** (shift-add multiply + restoring divide), **40-cycle Double-Dabble** binary-to-BCD converter, response formatter, and live debug probes.
 - **Ultra-Compact Hardware & Clean Timing Closure:**
   - **0 DSP48E1 slices**, **0 BRAM tiles**, **0 Latches**, and **0 Vivado Methodology DRC violations**.
-  - Entire 2-IP release system uses only **969 LUTs (4.66%)** and **490 FFs (1.18%)** on Artix-7, achieving **WNS = +2.410 ns** ($F_{\max} \approx 131.8\text{ MHz}$) at 100 MHz — adding only **+3 LUT / +6 FF** overhead compared to the monolithic RTL baseline (`+6 FF` from expanding the two LED pulse stretchers from 23-bit to 26-bit).
+  - Entire 2-IP release system uses only **974 LUTs (4.68%)** and **491 FFs (1.18%)** on Artix-7, achieving **WNS = +2.626 ns** ($F_{\max} \approx 135.6\text{ MHz}$) at 100 MHz — adding only **+2 LUT / +6 FF** overhead compared to the monolithic RTL baseline (`+6 FF` from expanding the two LED pulse stretchers from 23-bit to 26-bit).
 - **Interactive Terminal Experience & Full Verification:**
   - Prints `CALC READY` banner on reset, live character echo, `Backspace` editing, line clear (`c`/`C`), execute on `=` or `Enter`, raw 40-bit hexadecimal output (`x`/`X`), and clean exception handling (`ERR: DIV0`, `ERR: OVF`, `ERR: SYNTAX`) with LED status indicators.
   - Verified across **4 automated XSim testbench suites (97/97 PASS)** and **6 real-time on-chip VIO/ILA scenarios** on the Arty A7-35T board.
@@ -114,16 +114,16 @@ All metrics are extracted directly from Vivado 2025.2 post-route implementation 
 
 | Metric | Monolithic RTL Baseline | Two-IP Release (`calculator_top`) | Overhead / Delta | VIO/ILA Debug Config |
 |---|---:|---:|---:|---:|
-| **Slice LUTs** (avail. 20,800) | 966 (4.64%) | **969 (4.66%)** | +3 (+0.3%) | 5,897 |
+| **Slice LUTs** (avail. 20,800) | 972 (4.67%) | **974 (4.68%)** | +2 (+0.2%) | 5,903 |
 | **LUTRAM** | 18 | **18** | 0 | — |
-| **Flip-Flops** (avail. 41,600) | 484 (1.16%) | **490 (1.18%)** | +6 (+1.2%) | 8,416 |
+| **Flip-Flops** (avail. 41,600) | 485 (1.17%) | **491 (1.18%)** | +6 (+1.2%) | 8,417 |
 | **BRAM (RAMB36)** | **0** | **0** | 0 | 7.5 |
 | **DSP48E1** | **0** | **0** | 0 | 0 |
 | **Latches / Methodology DRC** | 0 / 0 | **0 / 0** | 0 | — |
-| **WNS (Setup Slack)** | +1.805 ns | **+2.410 ns** | +0.605 ns | +1.083 ns |
-| **WHS (Hold Slack)** | +0.083 ns | **+0.037 ns** | met | met |
-| **Estimated $F_{\max}$** | 122.0 MHz | **131.8 MHz** | +9.8 MHz | 112.1 MHz |
-| **Total On-Chip Power** | 0.069 W | **0.070 W** | +1 mW (Low conf.) | 0.115 W |
+| **WNS (Setup Slack)** | +2.625 ns | **+2.626 ns** | +0.001 ns | +0.946 ns |
+| **WHS (Hold Slack)** | +0.092 ns | **+0.037 ns** | met | met |
+| **Estimated $F_{\max}$** | 135.6 MHz | **135.6 MHz** | +0.0 MHz | 110.4 MHz |
+| **Total On-Chip Power** | 0.069 W | **0.069 W** | 0 mW (Low conf.) | 0.117 W |
 
 <p align="center">
   <img src="docs/images/util_two_ip.png" width="46%" alt="Utilization Summary">
