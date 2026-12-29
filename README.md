@@ -42,7 +42,7 @@
 ### Demo Video & Full Technical Report
 
 - **Live Hardware Demo Video (YouTube):** [Watch on YouTube](https://www.youtube.com/watch?v=hJ2_0rHQJKY)
-- **Full Project Report (PDF, 63 pages, Vietnamese):** [`docs/Bao_cao_TTCS2_UART_Calculator_ArtyA7.pdf`](docs/Bao_cao_TTCS2_UART_Calculator_ArtyA7.pdf)
+- **Full Project Report (PDF, 64 pages, Vietnamese):** [`docs/Bao_cao_TTCS2_UART_Calculator_ArtyA7.pdf`](docs/Bao_cao_TTCS2_UART_Calculator_ArtyA7.pdf)
 
 ---
 
@@ -57,7 +57,7 @@
   - `decimal_calc_core_ip`: Decoupled from physical UART via clean FIFO handshakes; integrates line-buffer controller (32x8 LUTRAM), single-FSM shift-and-add parser, **shared-register sequential ALU** (shift-add multiply + restoring divide), **40-cycle Double-Dabble** binary-to-BCD converter, response formatter, and live debug probes.
 - **Ultra-Compact Hardware & Clean Timing Closure:**
   - **0 DSP48E1 slices**, **0 BRAM tiles**, **0 Latches**, and **0 Vivado Methodology DRC violations**.
-  - Entire 2-IP release system uses only **969 LUTs (4.66%)** and **490 FFs (1.18%)** on Artix-7, achieving **WNS = +2.410 ns** ($F_{\max} \approx 131.8\text{ MHz}$) at 100 MHz — adding only **+3 LUT / +6 FF** overhead compared to the monolithic RTL baseline.
+  - Entire 2-IP release system uses only **969 LUTs (4.66%)** and **490 FFs (1.18%)** on Artix-7, achieving **WNS = +2.410 ns** ($F_{\max} \approx 131.8\text{ MHz}$) at 100 MHz — adding only **+3 LUT / +6 FF** overhead compared to the monolithic RTL baseline (`+6 FF` from expanding the two LED pulse stretchers from 23-bit to 26-bit).
 - **Interactive Terminal Experience & Full Verification:**
   - Prints `CALC READY` banner on reset, live character echo, `Backspace` editing, line clear (`c`/`C`), execute on `=` or `Enter`, raw 40-bit hexadecimal output (`x`/`X`), and clean exception handling (`ERR: DIV0`, `ERR: OVF`, `ERR: SYNTAX`) with LED status indicators.
   - Verified across **4 automated XSim testbench suites (97/97 PASS)** and **6 real-time on-chip VIO/ILA scenarios** on the Arty A7-35T board.
@@ -119,7 +119,7 @@ All metrics are extracted directly from Vivado 2025.2 post-route implementation 
 | **Flip-Flops** (avail. 41,600) | 484 (1.16%) | **490 (1.18%)** | +6 (+1.2%) | 8,416 |
 | **BRAM (RAMB36)** | **0** | **0** | 0 | 7.5 |
 | **DSP48E1** | **0** | **0** | 0 | 0 |
-| **Latches / Methodology DRC** | 0 / 0 | **0 / 0** | 0 | 0 |
+| **Latches / Methodology DRC** | 0 / 0 | **0 / 0** | 0 | — |
 | **WNS (Setup Slack)** | +1.805 ns | **+2.410 ns** | +0.605 ns | +1.083 ns |
 | **WHS (Hold Slack)** | +0.083 ns | **+0.037 ns** | met | met |
 | **Estimated $F_{\max}$** | 122.0 MHz | **131.8 MHz** | +9.8 MHz | 112.1 MHz |
@@ -150,7 +150,7 @@ All metrics are extracted directly from Vivado 2025.2 post-route implementation 
   <img src="docs/images/vio_th1.jpg" width="47%" alt="VIO Verification TH1">
   &nbsp;
   <img src="docs/images/ila_waveform_th1.jpg" width="49%" alt="ILA 100 MHz Waveform TH1"><br>
-  <em>Live VIO register inspection & 100 MHz ILA capture for <code>3.5*2.25= -> 7.88</code> (<code>a=350, b=225, res=788</code>)</em>
+  <em>Live VIO register inspection & 100 MHz ILA capture for <code>3.5*2.25</code> (<code>=</code> / <code>Enter</code> -> <code>7.88</code>; <code>a=350, b=225, res=788</code>)</em>
 </p>
 
 <p align="center">
@@ -205,17 +205,17 @@ fpga-uart-calculator-arty-a7/
    - **Release mode:** select [`bitstreams/calculator_release.bit`](bitstreams/calculator_release.bit).
    - **VIO/ILA Debug mode:** select [`bitstreams/calculator_debug_vio_ila.bit`](bitstreams/calculator_debug_vio_ila.bit) and probes file [`bitstreams/calculator_debug_vio_ila.ltx`](bitstreams/calculator_debug_vio_ila.ltx).
 4. Open **PuTTY** on the FTDI Virtual COM Port: `115200 baud`, `8-N-1`, `Flow control: None`, `Local echo: Force off`.
-5. Press `BTN0` (or reset) — `LD4` lights up green and PuTTY prints `CALC READY`.
+5. Press `BTN0` — `LD4` lights up green and PuTTY prints `CALC READY`.
 
 #### Board Controls & Terminal Commands
 
 | Control / Input | Function |
 |---|---|
-| `BTN0` (`D9`) | Synchronous system reset (reprints `CALC READY`) |
+| `BTN0` (`D9`) | System reset (async-assert, sync-deassert; reprints `CALC READY`) |
 | `SW1:SW0` (`C11:A8`) | Baud rate selector: `00` = 115200, `01` = 921600, `10` = 9600, `11` = 57600 bps |
 | `LD4`..`LD7` (`H5, J5, T9, T10`) | `LD4`: Ready (`~rst`), `LD5`: Busy (50 ms pulse), `LD6`: Calc Error, `LD7`: UART/FIFO Error |
 | `[-]A op [-]B=` or `Enter` | Evaluate decimal expression (`+`, `-`, `*`, `/`, `%`, accepts `.` or `,`) |
-| `[-]A op [-]Bx` (or `X`) | Evaluate and print raw 40-bit unsigned magnitude in HEX (e.g., `1.5+1x` $\rightarrow$ `0x00000000FA`) |
+| `[-]A op [-]Bx` (or `X`) | Evaluate and print raw 40-bit magnitude in HEX, with leading `-` if negative (e.g., `1.5+1x` $\rightarrow$ `0x00000000FA`) |
 | `Backspace` / `c` (or `C`) | Delete last character / clear current input line |
 
 ### Option 2: Run All 4 Simulation Suites (Vivado XSim)

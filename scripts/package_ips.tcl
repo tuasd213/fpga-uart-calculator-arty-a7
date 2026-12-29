@@ -86,7 +86,7 @@ package_one_ip \
         if {$p_clk ne ""} {
             set_property display_name {System Clock Frequency (Hz)} $p_clk
             set_property value_validation_type range_long $p_clk
-            set_property value_validation_range_minimum 1000000 $p_clk
+            set_property value_validation_range_minimum 20000000 $p_clk
             set_property value_validation_range_maximum 300000000 $p_clk
         }
         set g_clk [ipgui::get_guiparamspec -name CLK_FREQ_HZ -component $core]

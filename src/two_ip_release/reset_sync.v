@@ -4,7 +4,7 @@ module reset_sync (
     output wire rst
 );
 
-    reg [1:0] sync_ff;
+    (* ASYNC_REG = "TRUE" *) reg [1:0] sync_ff = 2'b11;
 
     always @(posedge clk or posedge arst) begin
         if (arst)

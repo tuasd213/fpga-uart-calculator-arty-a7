@@ -42,7 +42,7 @@
 ### Video Demo & Báo cáo đầy đủ
 
 - **Video Demo thực tế trên kit Arty A7-35T (YouTube):** [Xem Video Demo trên YouTube](https://www.youtube.com/watch?v=hJ2_0rHQJKY)
-- **Tệp báo cáo cuối kỳ (PDF, 63 trang):** [`docs/Bao_cao_TTCS2_UART_Calculator_ArtyA7.pdf`](docs/Bao_cao_TTCS2_UART_Calculator_ArtyA7.pdf)
+- **Tệp báo cáo cuối kỳ (PDF, 64 trang):** [`docs/Bao_cao_TTCS2_UART_Calculator_ArtyA7.pdf`](docs/Bao_cao_TTCS2_UART_Calculator_ArtyA7.pdf)
 
 ---
 
@@ -57,7 +57,7 @@
   - `decimal_calc_core_ip`: Lõi tính toán tách biệt hoàn toàn khỏi tầng vật lý UART qua giao diện FIFO thuần; gồm bộ điều khiển dòng lệnh (`32×8` LUTRAM), bộ phân tích cú pháp tái sử dụng 1 FSM (nhân 10/100 bằng dịch bit + cộng), **ALU tuần tự dùng chung thanh ghi** (nhân dịch–cộng + chia Restoring), bộ đổi nhị phân sang BCD **Double-Dabble 40 chu kỳ** và bộ định dạng kết quả.
 - **Tối ưu phần cứng và định thời 100 MHz:**
   - **0 khối DSP48E1**, **0 khối BRAM**, **0 Latch** và **0 vi phạm Methodology DRC**.
-  - Toàn bộ hệ thống phát hành hai Custom IP chỉ tiêu thụ **969 LUT (4,66%)** và **490 FF (1,18%)**, đạt **WNS = +2,410 ns** ($F_{\max} \approx 131{,}8\text{ MHz}$), chỉ tăng **+3 LUT / +6 FF** so với bản RTL gốc nguyên khối.
+  - Toàn bộ hệ thống phát hành hai Custom IP chỉ tiêu thụ **969 LUT (4,66%)** và **490 FF (1,18%)**, đạt **WNS = +2,410 ns** ($F_{\max} \approx 131{,}8\text{ MHz}$), chỉ tăng **+3 LUT / +6 FF** so với bản RTL gốc nguyên khối (`+6 FF` do mở rộng 2 bộ giãn xung LED từ 23 bit lên 26 bit).
 - **Trải nghiệm giao tiếp terminal đầy đủ & kiểm chứng toàn diện:**
   - Tự động in banner `CALC READY` sau reset, echo ký tự, chỉnh sửa bằng `Backspace`, xóa dòng (`c`/`C`), thực thi bằng `=` hoặc `Enter`, xuất mã HEX 40 bit thô (`x`/`X`), phát hiện đủ 3 nhóm lỗi (`ERR: DIV0`, `ERR: OVF`, `ERR: SYNTAX`) kèm 4 đèn LED trạng thái `LD4..LD7`.
   - Vượt qua **97/97 testcase trên Vivado XSim** (4 bộ testbench tự kiểm tra) và **6 kịch bản đo kiểm thời gian thực VIO/ILA** trên kit Arty A7-35T thật.
@@ -119,7 +119,7 @@ Toàn bộ số liệu sau Place & Route được trích xuất từ báo cáo V
 | **Flip-Flop** (tổng 41.600) | 484 (1,16%) | **490 (1,18%)** | +6 (+1,2%) | 8.416 |
 | **BRAM (RAMB36)** | **0** | **0** | 0 | 7,5 |
 | **DSP48E1** | **0** | **0** | 0 | 0 |
-| **Latch / Methodology DRC** | 0 / 0 | **0 / 0** | 0 | 0 |
+| **Latch / Methodology DRC** | 0 / 0 | **0 / 0** | 0 | — |
 | **WNS (Độ dư Setup)** | +1,805 ns | **+2,410 ns** | +0,605 ns | +1,083 ns |
 | **WHS (Độ dư Hold)** | +0,083 ns | **+0,037 ns** | Đạt | Đạt |
 | **Ước lượng $F_{\max}$** | 122,0 MHz | **131,8 MHz** | +9,8 MHz | 112,1 MHz |
@@ -150,7 +150,7 @@ Toàn bộ số liệu sau Place & Route được trích xuất từ báo cáo V
   <img src="docs/images/vio_th1.jpg" width="47%" alt="Giám sát thanh ghi VIO TH1">
   &nbsp;
   <img src="docs/images/ila_waveform_th1.jpg" width="49%" alt="Sóng ILA 100 MHz TH1"><br>
-  <em>Giám sát thanh ghi VIO và bắt sóng ILA ở 100 MHz cho phép nhân <code>3.5*2.25= -> 7.88</code> (<code>a=350, b=225, res=788</code>)</em>
+  <em>Giám sát thanh ghi VIO và bắt sóng ILA ở 100 MHz cho phép nhân <code>3.5*2.25</code> (<code>=</code> / <code>Enter</code> -> <code>7.88</code>; <code>a=350, b=225, res=788</code>)</em>
 </p>
 
 <p align="center">
@@ -211,11 +211,11 @@ fpga-uart-calculator-arty-a7/
 
 | Phần cứng / Lệnh nhập | Chức năng |
 |---|---|
-| `BTN0` (`D9`) | Reset đồng bộ toàn hệ thống (in lại `CALC READY`) |
+| `BTN0` (`D9`) | Reset toàn hệ thống (tác động bất đồng bộ, nhả đồng bộ; in lại `CALC READY`) |
 | `SW1:SW0` (`C11:A8`) | Chọn tốc độ baud: `00` = 115200, `01` = 921600, `10` = 9600, `11` = 57600 bps |
 | `LD4`..`LD7` (`H5, J5, T9, T10`) | `LD4`: Sẵn sàng (`~rst`), `LD5`: Đang tính (50 ms), `LD6`: Lỗi tính toán, `LD7`: Lỗi UART/FIFO |
 | `[-]A op [-]B=` hoặc `Enter` | Thực thi phép toán (`+`, `-`, `*`, `/`, `%`, nhận cả `.` và `,`) |
-| `[-]A op [-]Bx` (hoặc `X`) | Xuất giá trị nhị phân 40 bit thô dạng HEX (VD: `1.5+1x` $\rightarrow$ `0x00000000FA`) |
+| `[-]A op [-]Bx` (hoặc `X`) | Xuất giá trị nhị phân 40 bit thô dạng HEX, kèm dấu `-` nếu kết quả âm (VD: `1.5+1x` $\rightarrow$ `0x00000000FA`) |
 | `Backspace` / `c` (hoặc `C`) | Xóa 1 ký tự vừa gõ / xóa trắng dòng hiện tại |
 
 ### Cách 2: Chạy tự động cả 4 bộ mô phỏng XSim
